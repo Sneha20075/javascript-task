@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Password Check</title>
+</head>
+
+<body>
+
+<h2>Password Validation</h2>
+
+<input type="password" id="pass" placeholder="Enter password">
+<button onclick="checkPass()">Check Password</button>
+
+<p id="msg"></p>
+
+<script>
+
+function checkPass(){
+
+    var password = document.getElementById("pass").value;
+    var message = document.getElementById("msg");
+
+    var capital = /[A-Z]/;
+
+    if(password.length < 8){
+        message.innerHTML = "Password must be at least 8 characters";
+    }
+
+    else if(password.length > 10){
+        message.innerHTML = "Password should not be more than 10 characters";
+    }
+
+    else if(!capital.test(password)){
+        message.innerHTML = "Password must contain one capital letter";
+    }
+
+    else{
+        message.innerHTML = "Password is valid";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
